@@ -9,6 +9,8 @@ import type { Locale } from "@/lib/site";
 export type Kind = "professional" | "personal";
 
 export interface Entry {
+  /** Projects only: matches the filename of the project's page in src/content/projects/. */
+  id?: string;
   role: string;
   org?: string;
   location?: string;
@@ -183,6 +185,7 @@ export const EDUCATION: Record<Locale, Entry[]> = {
 export const PROJECTS: Record<Locale, Entry[]> = {
   en: [
     {
+      id: "prazus",
       role: "Prazus",
       org: "An AI-powered digital assistant for lawyers",
       period: "Jun 2025 - present",
@@ -195,6 +198,7 @@ export const PROJECTS: Record<Locale, Entry[]> = {
       tech: ["React", "Tanstack Start"],
     },
     {
+      id: "handonvitals",
       role: "HandOnVitals",
       org: "Medical device measuring five vital signs",
       period: "Jan 2021 — Dec 2022",
@@ -206,6 +210,7 @@ export const PROJECTS: Record<Locale, Entry[]> = {
       tech: ["Django", "Svelte"],
     },
     {
+      id: "sportsin",
       role: "SportsIn",
       org: "Sports events aggregator",
       period: "Sep 2019 — Jun 2025",
@@ -219,6 +224,7 @@ export const PROJECTS: Record<Locale, Entry[]> = {
   ],
   pt: [
     {
+      id: "prazus",
       role: "Prazus",
       org: "Assistente digital com IA para advogados",
       period: "Jun 2025 - presente",
@@ -231,6 +237,7 @@ export const PROJECTS: Record<Locale, Entry[]> = {
       tech: ["React", "Tanstack Start"],
     },
     {
+      id: "handonvitals",
       role: "HandOnVitals",
       org: "Dispositivo médico que mede cinco sinais vitais",
       period: "Jan 2021 — Dez 2022",
@@ -242,6 +249,7 @@ export const PROJECTS: Record<Locale, Entry[]> = {
       tech: ["Django", "Svelte"],
     },
     {
+      id: "sportsin",
       role: "SportsIn",
       org: "Agregador de eventos desportivos",
       period: "Set 2019 — Jun 2025",

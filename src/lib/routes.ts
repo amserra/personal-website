@@ -13,7 +13,7 @@ export const DEFAULT_LOCALE: Locale = "en";
 // post (see src/lib/blog.ts). The matching file lives under src/pages/pt/.
 export const SECTION_SLUGS: Record<Locale, Record<string, string>> = {
   en: {},
-  pt: { photography: "fotografia", me: "eu", resume: "curriculo" },
+  pt: { photography: "fotografia", me: "eu", resume: "curriculo", projects: "projetos" },
 };
 
 // Every URL ends in a slash: that is the form the host serves, so a link
