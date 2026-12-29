@@ -2,6 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import { render } from "astro:content";
 import ButtonLink from "@/components/ButtonLink.astro";
+import ProjectVideo from "@/components/ProjectVideo.astro";
 import Prose from "@/components/Prose.astro";
 import TechList from "@/components/TechList.astro";
 import type { Project } from "@/lib/projects";
@@ -16,7 +17,7 @@ const { page, entry } = Astro.props.project;
 const { Content } = await render(page);
 const locale = (Astro.currentLocale as Locale) ?? DEFAULT_LOCALE;
 const ui = UI[locale].projects;
-const { summary, url } = page.data;
+const { summary, url, video } = page.data;
 ---
 
 <Base title={`${entry.role} — Alexandre Serra`} description={summary} active="resume">
@@ -41,6 +42,14 @@ const { summary, url } = page.data;
         <ButtonLink href={url} variant="outline" class="mt-6">
           {ui.visit(entry.role)}
         </ButtonLink>
+      )
+    }
+
+    {
+      video && (
+        <div class="mt-8">
+          <ProjectVideo {...video} />
+        </div>
       )
     }
 

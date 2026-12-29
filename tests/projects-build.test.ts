@@ -48,6 +48,15 @@ test("the Portuguese page is translated and links back", () =>
     "/projects/sportsin/",
   ));
 
+test("screenshots carry alt text, captions and their shape", () => {
+  const html = read("projects/sportsin/index.html");
+  const count = (part: string) => html.split(part).length - 1;
+  assert.equal(count('alt="Fixture shot"'), 3);
+  assert.equal(count("<figcaption"), 3);
+  assert.equal(count('data-shape="tall"'), 2);
+  assert.equal(count('data-shape="wide"'), 1);
+});
+
 test("the sitemap lists both pages", () =>
   includes(
     read("sitemap-0.xml"),
@@ -57,3 +66,19 @@ test("the sitemap lists both pages", () =>
 
 test("there is no projects index", () =>
   assert.equal(existsSync(join(out, "projects/index.html")), false));
+
+test("a project that breaks the rules fails the build, by name", () => {
+  let output = "";
+  try {
+    rmSync(build("./tests/fixtures/broken"), { recursive: true, force: true });
+  } catch (error) {
+    const { stdout, stderr } = error as { stdout: Buffer; stderr: Buffer };
+    output = `${stdout}${stderr}`;
+  }
+  includes(
+    output,
+    'Project "prazus" is published in en but not in pt.',
+    'Project "nope" has no pt entry in resume.ts.',
+    "Video missing.mp4 is not in public/videos/projects/.",
+  );
+});

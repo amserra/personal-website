@@ -2,4 +2,18 @@
 summary: Resumo de teste
 ---
 
+import Screenshots from "@/components/Screenshots.astro";
+import portrait from "@/images/portrait.jpeg";
+import beach from "@/images/photos/beach-el-nido.jpg";
+
+Texto de teste.
+
+<Screenshots
+  images={[
+    { src: portrait, alt: "Fixture shot", caption: "First caption" },
+    { src: portrait, alt: "Fixture shot", caption: "Second caption" },
+    { src: beach, alt: "Fixture shot", caption: "Third caption" },
+  ]}
+/>
+
 Texto de teste.

@@ -1,0 +1,30 @@
+---
+// A silent screen recording from public/videos/projects/. Nothing downloads
+// until play is pressed; the poster's size reserves the space.
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  file: string;
+  poster: ImageMetadata;
+  /** What the recording shows: the visible caption and the player's accessible name. */
+  label: string;
+}
+
+const { file, poster, label } = Astro.props;
+const image = await getImage({ src: poster, width: Math.min(poster.width, 1440) });
+---
+
+<figure class="m-0">
+  <video
+    class="mx-auto block h-auto max-h-[70vh] w-full bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    src={`/videos/projects/${file}`}
+    poster={image.src}
+    width={poster.width}
+    height={poster.height}
+    aria-labelledby="project-video-label"
+    controls
+    playsinline
+    preload="none"></video>
+  <figcaption id="project-video-label" class="body-s mt-2 text-muted-foreground">{label}</figcaption>
+</figure>
