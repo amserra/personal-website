@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MAX_VIDEO_BYTES, projectErrors, videoError } from "../src/lib/project-rules.ts";
+import { MAX_VIDEO_BYTES, mismatchErrors, projectErrors, videoError } from "../src/lib/project-rules.ts";
 import { localizePath, stripLocale } from "../src/lib/routes.ts";
 
 const ids = { en: ["prazus", "sportsin"], pt: ["prazus", "sportsin"] };
@@ -24,6 +24,16 @@ test("checks the video file", () => {
   assert.equal(videoError("a.mp4", MAX_VIDEO_BYTES), undefined);
   assert.equal(videoError("a.mp4", undefined), "Video a.mp4 is not in public/videos/projects/.");
   assert.equal(videoError("a.mp4", MAX_VIDEO_BYTES + 1), "Video a.mp4 is over Cloudflare's 25 MiB limit.");
+});
+
+test("names what differs between a project's two languages", () => {
+  const live = { url: "https://example.com", video: { file: "a.mp4" } };
+  assert.deepEqual(mismatchErrors("prazus", live, { ...live }), []);
+  assert.deepEqual(mismatchErrors("prazus", {}, {}), []);
+  assert.deepEqual(mismatchErrors("prazus", live, {}), [
+    'Project "prazus" has a different url in en and pt.',
+    'Project "prazus" has a different video file in en and pt.',
+  ]);
 });
 
 test("project routes translate both ways", () => {

@@ -28,3 +28,17 @@ export function videoError(file: string, bytes: number | undefined): string | un
   if (bytes === undefined) return `Video ${file} is not in public/videos/projects/.`;
   if (bytes > MAX_VIDEO_BYTES) return `Video ${file} is over Cloudflare's 25 MiB limit.`;
 }
+
+interface Shared {
+  url?: string;
+  video?: { file: string };
+}
+
+/** Whether a project is live, and its recording, are facts: both languages must agree. */
+export function mismatchErrors(id: string, en: Shared, pt: Shared): string[] {
+  const errors: string[] = [];
+  if (en.url !== pt.url) errors.push(`Project "${id}" has a different url in en and pt.`);
+  if (en.video?.file !== pt.video?.file)
+    errors.push(`Project "${id}" has a different video file in en and pt.`);
+  return errors;
+}

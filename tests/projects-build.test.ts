@@ -19,14 +19,15 @@ const includes = (html: string, ...parts: string[]) => {
   for (const part of parts) assert.ok(html.includes(part), `missing: ${part}`);
 };
 
-let out: string;
-const read = (file: string) => readFileSync(join(out, file), "utf8");
+let out: string | undefined;
+const read = (file: string) => readFileSync(join(out!, file), "utf8");
 
 before(() => {
   out = build("./tests/fixtures/projects");
 });
 after(() => {
-  rmSync(out, { recursive: true, force: true });
+  // `out` is undefined when the first build fails; the sync below must still run.
+  if (out) rmSync(out, { recursive: true, force: true });
   // The builds share .astro/ with `pnpm dev`; put the real content back, or a
   // running dev server can't render project pages until it restarts.
   execFileSync("pnpm", ["exec", "astro", "sync"], { stdio: "pipe" });
@@ -70,7 +71,7 @@ test("the sitemap lists both pages", () =>
   ));
 
 test("there is no projects index", () =>
-  assert.equal(existsSync(join(out, "projects/index.html")), false));
+  assert.equal(existsSync(join(out!, "projects/index.html")), false));
 
 test("a project that breaks the rules fails the build, by name", () => {
   let output = "";
@@ -84,6 +85,7 @@ test("a project that breaks the rules fails the build, by name", () => {
     output,
     'Project "prazus" is published in en but not in pt.',
     'Project "nope" has no pt entry in resume.ts.',
+    'Project "nope" has a different url in en and pt.',
     "Video missing.mp4 is not in public/videos/projects/.",
   );
 });

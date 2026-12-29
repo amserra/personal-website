@@ -3,7 +3,7 @@
 
 import { statSync } from "node:fs";
 import { getCollection, type CollectionEntry } from "astro:content";
-import { projectErrors, videoError } from "@/lib/project-rules";
+import { mismatchErrors, projectErrors, videoError } from "@/lib/project-rules";
 import { PROJECTS, type Entry } from "@/lib/resume";
 import { LOCALES, withLocale, type Locale } from "@/lib/site";
 
@@ -28,6 +28,10 @@ export async function getProjects(locale: Locale): Promise<Project[]> {
   const videos = new Set(pages.flatMap((p) => p.data.video?.file ?? []));
   const errors = [
     ...projectErrors(published, resumeIds),
+    ...published.en.flatMap((id) => {
+      const [en, pt] = ["en", "pt"].map((l) => pages.find((p) => p.id === `${l}/${id}`));
+      return en && pt ? mismatchErrors(id, en.data, pt.data) : [];
+    }),
     ...[...videos].flatMap(
       (file) =>
         videoError(file, statSync(`public/videos/projects/${file}`, { throwIfNoEntry: false })?.size) ?? [],

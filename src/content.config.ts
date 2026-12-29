@@ -45,7 +45,7 @@ const projects = defineCollection({
           // A file in public/videos/projects/, at most 25 MiB.
           file: z.string().regex(/^[a-z0-9-]+\.mp4$/),
           poster: image(),
-          // What the recording shows, for screen readers.
+          // What the recording shows: the visible caption and the player's name.
           label: z.string(),
         })
         .optional(),
