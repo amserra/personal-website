@@ -5,9 +5,13 @@ import type { Entry } from "@/lib/resume";
 interface Props {
   title: string;
   entries: Entry[];
+  /** Pages about an entry, keyed by entry id; `label` is the second link, under the tools. */
+  links?: Record<string, { href: string; label: string }>;
 }
 
-const { title, entries } = Astro.props;
+const { title, entries, links = {} } = Astro.props;
+const linkOf = (entry: Entry) => (entry.id ? links[entry.id] : undefined);
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 ---
 
 <section class="mt-12 first:mt-0" data-kind={entries.some((e) => e.kind === "professional") ? "professional" : "personal"}>
@@ -17,7 +21,19 @@ const { title, entries } = Astro.props;
     entries.map((entry) => (
       <article class="mt-8" data-kind={entry.kind}>
         <div class="flex flex-wrap items-baseline justify-between gap-4">
-          <h3 class="display-m m-0 font-serif text-foreground">{entry.role}</h3>
+          <h3 class="display-m m-0 font-serif text-foreground">
+            {linkOf(entry) ? (
+              <a
+                href={linkOf(entry)!.href}
+                class:list={[
+                  "text-foreground underline decoration-input decoration-1 underline-offset-4 hover:text-primary-strong",
+                  focus,
+                ]}
+              >{entry.role}</a>
+            ) : (
+              entry.role
+            )}
+          </h3>
           <span class="tabular whitespace-nowrap text-meta-foreground">{entry.period}</span>
         </div>
 
@@ -37,6 +53,15 @@ const { title, entries } = Astro.props;
         )}
 
         {entry.tech && <TechList tech={entry.tech} />}
+
+        {linkOf(entry) && (
+          <p class="m-0 mt-3">
+            <a
+              href={linkOf(entry)!.href}
+              class:list={["label text-primary no-underline hover:text-primary-strong hover:underline", focus]}
+            >{linkOf(entry)!.label}</a>
+          </p>
+        )}
       </article>
     ))
   }

@@ -6,6 +6,7 @@ Alexandre Serra's personal site: four tabs — blog, photography, me, resume. As
 pnpm dev      # localhost:4321
 pnpm build    # 27 pages (13 English, 13 Portuguese, plus the one bilingual 404)
 pnpm check    # astro check — keep this at 0 errors, 0 warnings
+pnpm test     # project rules, plus real builds with fixture projects
 ```
 
 Use **pnpm** — `pnpm-lock.yaml` is the lockfile. Note that `node_modules` holds platform-native binaries (`@rolldown/binding-darwin-arm64`, `@astrojs/compiler-binding-darwin-arm64`), so it is valid for macOS only. If a Linux-side agent ever installs into this folder, the bindings get replaced and your local build breaks until you reinstall — run installs on your own machine.
@@ -16,7 +17,7 @@ Use **pnpm** — `pnpm-lock.yaml` is the lockfile. Note that `node_modules` hold
 
 - `docs/design-system.md` — the brand book: voice, visual foundations, iconography.
 - `docs/tokens.md` — every token with both theme values and a usage note.
-- `docs/components.md` — the ten patterns, their rules, and the file implementing each.
+- `docs/components.md` — the patterns, their rules, and the file implementing each.
 
 Change a value in `global.css` and update `docs/tokens.md` in the same commit, or the reference goes stale.
 
@@ -51,10 +52,12 @@ Type styles are classes in `global.css`: `display-xl/l/m/s`, `body-l`, `body-bas
 ```
 src/content/blog/en/<file>.mdx    # title, date, summary, category, slug?, draft?
 src/content/blog/pt/<file>.mdx    # same filename, same schema, PT-PT translation
+src/content/projects/<locale>/<id>.mdx  # a project's story: summary, url?, video?, draft?
 src/content.config.ts             # schema (glob loader, id = "<locale>/<slug>")
 src/lib/resume.ts                 # resume data per locale — the single source for the page and the downloadable CV
 src/lib/cv-pdf.ts                 # builds the CV PDF in the browser (jsPDF) from resume.ts
 src/lib/cv-download.ts            # loads fonts, calls cv-pdf, saves; dynamic-imported on click
+src/lib/projects.ts               # getProjects(locale): published projects joined to resume.ts; project-rules.ts holds the checks that fail the build
 src/lib/og-card.ts                # per-post social card (satori + sharp), served at /og/<locale>/<slug>.png; colours mirror the Paper tokens
 src/lib/site.ts                   # SITE/TABS/FOOTER_LINKS/UI per locale, NEWSLETTER (Kit form), formatDate, locale-path helpers
 src/components/Subscribe.astro    # the newsletter form: home, end of a post and of the blog index; hides itself once submitted (localStorage `subscribed`)
@@ -63,6 +66,16 @@ src/components/Subscribe.astro    # the newsletter form: home, end of a post and
 The six posts were migrated from a previous Next.js site; their inline diagrams live in `public/images/blog/<slug>/` and are shared by both locales (translate the alt text, not the image).
 
 The resume's facts come from the CV and nothing else — tighten wording, never add a fact — and that rule applies to the `pt` entries too: translate, don't embellish. There is no CV file in the repo: the PDF is generated in the browser from `resume.ts` (`cv-pdf.ts`, jsPDF, Hind and IBM Plex Sans, four weights subset to Latin in `src/assets/fonts/`) for the current locale and view, in the layout of the hand-made one it replaced (`git show 77c71dd:public/alexandre-serra-cv.pdf`). The CV's phone number is deliberately **not** in `resume.ts`, so it is in neither the page nor the PDF. Contact details in the PDF header come from `CONTACT` and `SITE[locale].location` in `site.ts`, the same source as the footer. The layout re-flows with tighter spacing to stay on one page, so check all four variants (en/pt × professional/full) after editing `resume.ts`. Photos, captions, places and dates live in `PHOTOS` in `src/components/views/Photography.astro`, per locale; the `pt` entries translate the `en` ones (same file, place, date). Delete an image from `src/images/photos/` when its entries are removed.
+
+### Projects
+
+A project page lives at `/projects/<id>/` and `/pt/projetos/<id>/`. There is no projects tab and no index page: pages are reached from the resume and from "Things I've built" on the home page, and both appear only for published projects.
+
+- **To add one:** give its `PROJECTS` entries in `resume.ts` an `id` (both locales), then write `en/<id>.mdx` and `pt/<id>.mdx`. Name, description, period and tech come from `resume.ts`; don't repeat them in the frontmatter. `draft: true` hides the project everywhere. The build fails if a published project lacks a translation or a resume entry. When the first one is published, add a line about project pages to `public/llms.txt`.
+- `url` means the project is live and shows a visit link; without it the page says "no longer live".
+- **Screenshots** go in `src/images/projects/<id>/` and are placed with `<Screenshots images={[{ src, alt, caption }]} />`, imported in the MDX. Tall ones sit two to a row on a phone and three from `sm`; wide ones fill the column.
+- **Video** is an MP4 (H.264, silent) in `public/videos/projects/`, named in the `video` frontmatter with a `poster` and a `label` (its caption). Cloudflare refuses files over 25 MiB, so the build does too; aim for under 10 MB, since it also lives in git.
+- `PROJECTS_DIR` points the collection at another folder. Only the tests set it.
 
 ## Voice
 

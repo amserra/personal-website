@@ -2,7 +2,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -25,7 +25,12 @@ const read = (file: string) => readFileSync(join(out, file), "utf8");
 before(() => {
   out = build("./tests/fixtures/projects");
 });
-after(() => rmSync(out, { recursive: true, force: true }));
+after(() => {
+  rmSync(out, { recursive: true, force: true });
+  // The builds share .astro/ with `pnpm dev`; put the real content back, or a
+  // running dev server can't render project pages until it restarts.
+  execFileSync("pnpm", ["exec", "astro", "sync"], { stdio: "pipe" });
+});
 
 test("the English page shows the resume facts, status and translation", () =>
   includes(
@@ -81,4 +86,50 @@ test("a project that breaks the rules fails the build, by name", () => {
     'Project "nope" has no pt entry in resume.ts.',
     "Video missing.mp4 is not in public/videos/projects/.",
   );
+});
+
+test("the resume and home link to the project in each language", () => {
+  const cases = [
+    ["resume/index.html", "/projects/sportsin/"],
+    ["index.html", "/projects/sportsin/"],
+    ["pt/curriculo/index.html", "/pt/projetos/sportsin/"],
+    ["pt/index.html", "/pt/projetos/sportsin/"],
+  ];
+  for (const [file, href] of cases) includes(read(file), `href="${href}"`);
+});
+
+test("the resume promises a video only when there is one", () => {
+  includes(read("resume/index.html"), "See screenshots →");
+  includes(read("pt/curriculo/index.html"), "Ver capturas de ecrã →");
+  assert.ok(!read("resume/index.html").includes("See screenshots and video →"));
+});
+
+test("home lists projects before the latest writing", () => {
+  const html = read("index.html");
+  const heading = html.search(/Things I(&#39;|')ve built/);
+  assert.ok(heading > 0, "heading missing");
+  assert.ok(heading < html.indexOf("Latest writing"));
+  includes(html, "Fixture summary");
+});
+
+// Only meaningful while every real project is a draft.
+const realProjects = "./src/content/projects";
+const allDrafts = ["en", "pt"].every((locale) =>
+  readdirSync(join(realProjects, locale)).every((file) =>
+    /^draft:\s*true\s*$/m.test(readFileSync(join(realProjects, locale, file), "utf8")),
+  ),
+);
+
+test("drafts appear nowhere", { skip: !allDrafts && "a project is published" }, () => {
+  const real = build(realProjects);
+  try {
+    for (const file of ["index.html", "resume/index.html", "pt/index.html", "pt/curriculo/index.html", "sitemap-0.xml"]) {
+      const text = readFileSync(join(real, file), "utf8");
+      assert.doesNotMatch(text, /\/projects\/|\/projetos\/|Things I(&#39;|')ve built|Coisas que construí/, file);
+    }
+    assert.equal(existsSync(join(real, "projects")), false);
+    assert.equal(existsSync(join(real, "pt/projetos")), false);
+  } finally {
+    rmSync(real, { recursive: true, force: true });
+  }
 });

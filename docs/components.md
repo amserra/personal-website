@@ -103,13 +103,13 @@ Fully static — no shadcn primitive, no client directive. Render the rows in an
 
 ## Prose
 
-**Implemented in:** the utility class list in `src/pages/blog/[...slug].astro`, applied to the rendered MDX.
+**Implemented in:** `src/components/Prose.astro`, wrapped around the rendered MDX of blog posts and project pages.
 
 The article body: `body-l` serif on the page ground, clay links, mono code, a `muted` well for quotes and code blocks. Wrap any long-form content in it.
 
 The rules are a utility class list applied to the wrapper around `<Content />`, styling descendants rather than parsing anything, so rendered MDX works unchanged. Article pages read at `body-l`; shorter pages like `me` use `body-base`.
 
-Use it when: a blog post, the `me` page, anything with paragraphs. Not for the resume, which has its own rhythm.
+Use it when: a blog post, a project page, the `me` page, anything with paragraphs. Not for the resume, which has its own rhythm.
 
 Do:
 
@@ -151,6 +151,25 @@ Don't:
 Static, with `client:visible` only once a lightbox exists — build that on `shadcn add dialog`, using `shadow-lg` on the content and `bg-background/95` behind it. Use Astro `Image` for the grid so the 3:2 crops are generated at build time.
 
 
+## Screenshots
+
+**Implemented in:** `src/components/Screenshots.astro`, imported in a project's MDX.
+
+Product screenshots with an optional `body-s` caption and a `border` edge, so a pale screen doesn't dissolve into the page. An image taller than it is wide takes one column of two, or of three from `sm`; a wide one fills the row.
+
+Use it when: a project page. Photographs use `PhotoGrid`.
+
+- Write `alt` text that says what the screen shows, in the page's language.
+- Two or four phone screenshots fill their rows on a phone; three leave one alone.
+
+
+## ProjectVideo
+
+**Implemented in:** `src/components/ProjectVideo.astro`, rendered by `ProjectPage.astro` when the project has a `video`.
+
+A silent recording with native controls, a poster and a caption that also names the player. It never plays by itself and downloads nothing until play is pressed. Height stops at 70vh, so a phone recording fits the screen.
+
+
 ## ResumeSection
 
 **Implemented in:** `src/components/ResumeSection.astro`, fed by `src/lib/resume.ts`.
@@ -160,6 +179,8 @@ One resume block — Experience, Education, Speaking — with a `meta` heading r
 `ResumeSection.astro` takes a `title` and an `entries` array from `src/lib/resume.ts`. Periods are free text so "2023 — present" and "2019 — 2021" align down the page in `tabular`. Sections stack in the order that serves the reader: experience first, unless the education is the reason someone is reading.
 
 Use it when: the resume tab, and nowhere else.
+
+`links` maps an entry's `id` to its project page. The entry's name becomes a link, underlined in `input`, and a second link sits under the tools: "See screenshots and video →", or "See screenshots →" when the page has no video. Only the projects section passes it.
 
 Every entry (and every skills row) carries a required `kind: "professional" | "personal"` in `src/lib/resume.ts`; it has no default, so `pnpm check` fails on an untagged entry. The page renders everything and stamps `data-kind` on each entry, and on each section (`professional` when at least one of its entries is). A `professional | full` toggle above the resume flips `data-view` on the wrapper: in `professional` a CSS rule hides everything with `data-kind="personal"`, so a section with no professional entries disappears with its heading. The full view shows both kinds. The view is mirrored into the URL as `?view=full` (professional is the default and adds no parameter). The toggle is hidden until the script runs, so without JavaScript the page shows the professional view. Set `kind` on both the `en` and `pt` entry.
 
