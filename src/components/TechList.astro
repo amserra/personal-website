@@ -1,0 +1,19 @@
+---
+import { UI, DEFAULT_LOCALE } from "@/lib/site";
+import type { Locale } from "@/lib/site";
+
+interface Props {
+  tech: string[];
+}
+
+const { tech } = Astro.props;
+const locale = (Astro.currentLocale as Locale) ?? DEFAULT_LOCALE;
+---
+
+<ul class="mt-3 flex list-none flex-wrap gap-2 p-0" aria-label={UI[locale].resume.tools}>
+  {
+    tech.map((t) => (
+      <li class="rounded-sm border border-border px-1.5 py-px font-mono text-xs text-meta-foreground">{t}</li>
+    ))
+  }
+</ul>

@@ -175,6 +175,16 @@ interface UiCopy {
     viewProfessional: string;
     viewFull: string;
   };
+  projects: {
+    /** Shown instead of the visit link when the project has no `url`. */
+    notLive: string;
+    visit: (name: string) => string;
+    backToResume: string;
+    homeHeading: string;
+    /** The resume's link to a project page, with and without a video on it. */
+    seeWithVideo: string;
+    seeScreenshots: string;
+  };
   photography: {
     title: string;
     /** The <title> phrase; `title` is the visible heading (capitalised). */
@@ -260,6 +270,14 @@ export const UI: Record<Locale, UiCopy> = {
       viewLabel: "Resume view",
       viewProfessional: "professional",
       viewFull: "full",
+    },
+    projects: {
+      notLive: "no longer live",
+      visit: (name) => `Visit ${name}`,
+      backToResume: "← back to the resume",
+      homeHeading: "Things I've built",
+      seeWithVideo: "See screenshots and video →",
+      seeScreenshots: "See screenshots →",
     },
     photography: {
       title: "Photography",
@@ -358,6 +376,14 @@ export const UI: Record<Locale, UiCopy> = {
       viewLabel: "Vista do currículo",
       viewProfessional: "profissional",
       viewFull: "completo",
+    },
+    projects: {
+      notLive: "já não está online",
+      visit: (name) => `Visitar ${name}`,
+      backToResume: "← voltar ao currículo",
+      homeHeading: "Coisas que construí",
+      seeWithVideo: "Ver capturas de ecrã e vídeo →",
+      seeScreenshots: "Ver capturas de ecrã →",
     },
     photography: {
       title: "Fotografia",

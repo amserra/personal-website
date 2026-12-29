@@ -1,7 +1,6 @@
 ---
+import TechList from "@/components/TechList.astro";
 import type { Entry } from "@/lib/resume";
-import { UI, DEFAULT_LOCALE } from "@/lib/site";
-import type { Locale } from "@/lib/site";
 
 interface Props {
   title: string;
@@ -9,8 +8,6 @@ interface Props {
 }
 
 const { title, entries } = Astro.props;
-const locale = (Astro.currentLocale as Locale) ?? DEFAULT_LOCALE;
-const toolsLabel = UI[locale].resume.tools;
 ---
 
 <section class="mt-12 first:mt-0" data-kind={entries.some((e) => e.kind === "professional") ? "professional" : "personal"}>
@@ -39,15 +36,7 @@ const toolsLabel = UI[locale].resume.tools;
           </ul>
         )}
 
-        {entry.tech && (
-          <ul class="mt-3 flex list-none flex-wrap gap-2 p-0" aria-label={toolsLabel}>
-            {entry.tech.map((t) => (
-              <li class="rounded-sm border border-border px-1.5 py-px font-mono text-xs text-meta-foreground">
-                {t}
-              </li>
-            ))}
-          </ul>
-        )}
+        {entry.tech && <TechList tech={entry.tech} />}
       </article>
     ))
   }
