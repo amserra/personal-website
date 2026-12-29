@@ -227,6 +227,8 @@ Don't:
 
 Static — no framework island, no client-side validation beyond the browser's own `type="email"`/`required`. A short inline script (not bundled, so the section is hidden before first paint) sets `localStorage.subscribed = "1"` when the form is submitted and hides the section on every later visit, on every page. It records that the form was submitted, not that the address was confirmed; the flag is per browser, and clearing site data brings the form back. Storage failures are swallowed, and the form simply stays visible.
 
+A "close" button, a word rather than an icon, sits opposite the heading wherever the form appears. It stores the time in `localStorage["subscribe-closed-at"]` and hides the section on every page for `NEWSLETTER.closedForDays` days (14); the form returns on the first page load after that. The button is `hidden` in the HTML and revealed by the script, so it never shows without JavaScript. A submitted form stays hidden for good, and the success message below shows even if the form was closed.
+
 Kit is set to redirect to `https://alexandreserra.com?subscribed=true` after a signup. When the script sees `?subscribed=true` it swaps the form for the `UI[locale].subscribe.success` line (a `role="status"` paragraph), sets the same `subscribed` flag, and removes the parameter from the URL so a reload or a shared link doesn't repeat it. The redirect target is English, whatever language the reader signed up from. The message tells them to confirm by email, because at redirect time the address is not yet confirmed, and links to the "why I started this website" post (`why-i-started-this-website`, found by filename in `getPosts`, so it follows the post's per-locale slug; the link is left out if that post is ever removed).
 
 

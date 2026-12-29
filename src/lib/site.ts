@@ -87,6 +87,8 @@ export const NEWSLETTER = {
   action: "https://app.kit.com/forms/9952924/subscriptions",
   formId: "9952924",
   uid: "322308f6ae",
+  /** How long the form stays hidden after a reader closes it. */
+  closedForDays: 14,
 } as const;
 
 export const FOOTER_LINKS: Record<Locale, FooterLink[]> = {
@@ -123,6 +125,7 @@ interface UiCopy {
   };
   subscribe: {
     heading: string;
+    close: string;
     blurb: string;
     emailLabel: string;
     button: string;
@@ -201,6 +204,7 @@ export const UI: Record<Locale, UiCopy> = {
     },
     subscribe: {
       heading: "newsletter",
+      close: "close",
       blurb: "Get new posts and occasional updates straight to your inbox. Unsubscribe anytime.",
       emailLabel: "Email address",
       button: "Subscribe",
@@ -298,6 +302,7 @@ export const UI: Record<Locale, UiCopy> = {
     },
     subscribe: {
       heading: "newsletter",
+      close: "fechar",
       blurb:
         "Recebe novos artigos e novidades ocasionais, diretamente na tua caixa de correio. Podes cancelar a qualquer momento.",
       emailLabel: "Endereço de email",

@@ -57,7 +57,7 @@ src/lib/cv-pdf.ts                 # builds the CV PDF in the browser (jsPDF) fro
 src/lib/cv-download.ts            # loads fonts, calls cv-pdf, saves; dynamic-imported on click
 src/lib/og-card.ts                # per-post social card (satori + sharp), served at /og/<locale>/<slug>.png; colours mirror the Paper tokens
 src/lib/site.ts                   # SITE/TABS/FOOTER_LINKS/UI per locale, NEWSLETTER (Kit form), formatDate, locale-path helpers
-src/components/Subscribe.astro    # the newsletter form: home, end of a post and of the blog index; hides itself once submitted (localStorage `subscribed`)
+src/components/Subscribe.astro    # the newsletter form: home, end of a post and of the blog index; hides itself once submitted (localStorage `subscribed`), or for `NEWSLETTER.closedForDays` once closed (`subscribe-closed-at`)
 ```
 
 The six posts were migrated from a previous Next.js site; their inline diagrams live in `public/images/blog/<slug>/` and are shared by both locales (translate the alt text, not the image).

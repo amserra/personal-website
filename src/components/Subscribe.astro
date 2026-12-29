@@ -1,8 +1,9 @@
 ---
 // Plain HTML form posted straight to Kit: no backend, and it works without
-// JavaScript. The script below only hides it once submitted, and swaps in the
-// success message when Kit redirects back with ?subscribed=true. The newsletter
-// is English-only, so the pt copy says so rather than hiding it.
+// JavaScript. The script below only hides it once submitted (for good) or closed
+// (for NEWSLETTER.closedForDays), and swaps in the success message when Kit
+// redirects back with ?subscribed=true. The newsletter is English-only, so the
+// pt copy says so rather than hiding it.
 import { buttonVariants } from "@/components/ui/button";
 import { NEWSLETTER, UI, DEFAULT_LOCALE } from "@/lib/site";
 import type { Locale } from "@/lib/site";
@@ -14,8 +15,24 @@ const ui = UI[locale].subscribe;
 const intro = (await getPosts(locale)).find((p) => p.id === `${locale}/why-i-started-this-website`);
 ---
 
-<section aria-labelledby="subscribe-heading" class="mt-16 border-t border-border pt-6">
-  <h2 id="subscribe-heading" class="meta m-0 text-meta-foreground">{ui.heading}</h2>
+<section
+  aria-labelledby="subscribe-heading"
+  data-closed-for-days={NEWSLETTER.closedForDays}
+  class="mt-16 border-t border-border pt-6"
+>
+  <div class="flex items-center justify-between gap-4">
+    <h2 id="subscribe-heading" class="meta m-0 text-meta-foreground">{ui.heading}</h2>
+    {/* Hidden until the script runs: without JavaScript it could do nothing. */}
+    <button
+      id="subscribe-close"
+      type="button"
+      hidden
+      aria-labelledby="subscribe-close subscribe-heading"
+      class="meta -my-2 -mr-2 cursor-pointer rounded-sm p-2 text-meta-foreground hover:text-primary-strong focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+    >
+      {ui.close}
+    </button>
+  </div>
   <p role="status" data-subscribe-success hidden class="body-base mt-2 mb-0 text-foreground">
     {ui.success}{" "}
     {
@@ -78,10 +95,25 @@ const intro = (await getPosts(locale)).find((p) => p.id === `${locale}/why-i-sta
       history.replaceState({}, "", url);
       return;
     }
-    if (subscribed) {
+    // The time of closing is stored, not an expiry, so changing the number of
+    // days also applies to readers who have already closed it.
+    var closedAt = 0;
+    try {
+      closedAt = Number(localStorage.getItem("subscribe-closed-at")) || 0;
+    } catch (e) {}
+    var closedFor = Number(section.dataset.closedForDays) * 24 * 60 * 60 * 1000;
+    if (subscribed || Date.now() - closedAt < closedFor) {
       section.hidden = true;
       return;
     }
+    var close = section.querySelector("#subscribe-close");
+    close.hidden = false;
+    close.addEventListener("click", function () {
+      section.hidden = true;
+      try {
+        localStorage.setItem("subscribe-closed-at", String(Date.now()));
+      } catch (e) {}
+    });
     section.querySelector("form").addEventListener("submit", function () {
       try {
         localStorage.setItem("subscribed", "1");
