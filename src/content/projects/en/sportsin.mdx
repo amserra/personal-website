@@ -1,6 +1,34 @@
 ---
 summary: A mobile app for finding sports events nearby, and the web service organisers used to add them.
+video:
+  file: sportsin.mp4
+  poster: ../../../images/projects/sportsin/poster.png
+  label: Finding a match on the map and saving it as a favourite.
 draft: true
 ---
 
+import Screenshots from "@/components/Screenshots.astro";
+import eventsList from "@/images/projects/sportsin/events-list.png";
+import eventsMap from "@/images/projects/sportsin/events-map.png";
+import match from "@/images/projects/sportsin/match.png";
+import managerEvents from "@/images/projects/sportsin/manager-events.png";
+import managerResult from "@/images/projects/sportsin/manager-result.png";
+
 SportsIn was a Flutter mobile app that aggregated sports events and let people search for events nearby, by map or list. Organisers added and managed their events through a Django web service.
+
+The video and screenshots come from a copy running on my computer. The clubs, matches and results are made up.
+
+<Screenshots
+  images={[
+    { src: eventsList, alt: "Football matches for one day, grouped by competition, with one marked as live.", caption: "A day's events as a list." },
+    { src: eventsMap, alt: "Map of the Lisbon area with a marker for each venue and a card for the selected one.", caption: "The same day on the map." },
+    { src: match, alt: "Match page with the two clubs, date, competition, venue and city.", caption: "A match." },
+  ]}
+/>
+
+<Screenshots
+  images={[
+    { src: managerEvents, alt: "Table of an organiser's events, with date, competition, teams and views.", caption: "An organiser's events in the web manager." },
+    { src: managerResult, alt: "Form for setting a match result, with full-time and half-time scores.", caption: "Setting a result." },
+  ]}
+/>
