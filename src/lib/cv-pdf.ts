@@ -4,7 +4,7 @@
 // Pure of Astro/Vite imports so it can run anywhere; cv-download.ts supplies the fonts.
 
 import { jsPDF } from "jspdf";
-import { EDUCATION, EXPERIENCE, PROJECTS, SKILLS, type Entry } from "@/lib/resume";
+import { EDUCATION, EXPERIENCE, PROJECTS, type Entry } from "@/lib/resume";
 import { CONTACT, SITE, UI, type Locale } from "@/lib/site";
 
 export type CvView = "professional" | "full";
@@ -105,7 +105,7 @@ function render({ locale, view, siteUrl }: CvOptions, fonts: FontFiles, k: numbe
   }
 
   const ui = UI[locale].resume;
-  const keep = <T extends { kind: "professional" | "personal" }>(list: T[]) =>
+  const keep = (list: Entry[]) =>
     view === "full" ? list : list.filter((x) => x.kind === "professional");
 
   const font = (key: FontKey, size: number, color: Rgb) => {
@@ -225,15 +225,11 @@ function render({ locale, view, siteUrl }: CvOptions, fonts: FontFiles, k: numbe
 
   let y = HEADER.ruleY;
 
-  function section(title: string, count: number, build: () => Placed[], together = false) {
+  function section(title: string, count: number, build: () => Placed[]) {
     if (!count) return;
     const placed = build();
     const head = RULE_TO_HEADING + HEADING_TO_FIRST * k;
-    const needed = together
-      ? placed.reduce((sum, p) => sum + p.height + p.gapAfter, 0) -
-        placed[placed.length - 1].gapAfter
-      : placed[0].height;
-    if (y + head + needed > bottom) {
+    if (y + head + placed[0].height > bottom) {
       doc.addPage();
       y = MARGIN;
     }
@@ -262,28 +258,6 @@ function render({ locale, view, siteUrl }: CvOptions, fonts: FontFiles, k: numbe
   items(ui.experience, EXPERIENCE[locale], fromEntry);
   items(ui.education, EDUCATION[locale], fromEntry);
   items(ui.projects, PROJECTS[locale], fromProject);
-
-  const skills = keep(SKILLS[locale]);
-  section(
-    ui.skills,
-    skills.length,
-    () =>
-      skills.map<Placed>((s) => {
-        font("hind", SIZE.body, INK);
-        const lines = wrap(s.value, col2W);
-        return {
-          height: (lines.length - 1) * PITCH.bullet,
-          gapAfter: HEADING_TO_FIRST * k,
-          draw(top) {
-            font("hindLight", SIZE.label, MUTED);
-            doc.text(s.label, MARGIN, top);
-            font("hind", SIZE.body, INK);
-            lines.forEach((l, i) => doc.text(l, COL2_X, top + i * PITCH.bullet));
-          },
-        };
-      }),
-    true,
-  );
 
   doc.setProperties({ title: `${SITE[locale].name} — ${ui.title}`, author: SITE[locale].name });
   return doc;

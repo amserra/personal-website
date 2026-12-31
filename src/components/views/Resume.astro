@@ -5,7 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import FilterChip from "@/components/FilterChip.astro";
 import { getImage } from "astro:assets";
 import portrait from "@/images/portrait.jpeg";
-import { EXPERIENCE, EDUCATION, PROJECTS, SKILLS } from "@/lib/resume";
+import { EXPERIENCE, EDUCATION, PROJECTS } from "@/lib/resume";
 import { getProjects } from "@/lib/projects";
 import { UI, DEFAULT_LOCALE, withLocale } from "@/lib/site";
 import type { Locale } from "@/lib/site";
@@ -19,11 +19,16 @@ const portraitImage = await getImage({ src: portrait, width: 800 });
 const portraitUrl = new URL(portraitImage.src, Astro.site);
 const structuredData = personSchema(locale, personUrl, portraitUrl);
 
+const projects = await getProjects(locale);
 const projectLinks = Object.fromEntries(
-  (await getProjects(locale)).map(({ id, href, page }) => [
+  projects.map(({ id, href, page }) => [
     id,
     { href, label: page.data.video ? ui.projects.seeWithVideo : ui.projects.seeScreenshots },
   ]),
+);
+// The role or degree a project came from names it, as its own title doesn't.
+const originLinks = Object.fromEntries(
+  projects.map(({ id, href, entry }) => [id, { href, label: ui.projects.see(entry.role) }]),
 );
 ---
 
@@ -84,23 +89,9 @@ const projectLinks = Object.fromEntries(
     data-view="professional"
     class="mt-12 [&[data-view=professional]_[data-kind=personal]]:hidden"
   >
-    <ResumeSection title={ui.resume.experience} entries={EXPERIENCE[locale]} />
-    <ResumeSection title={ui.resume.education} entries={EDUCATION[locale]} />
+    <ResumeSection title={ui.resume.experience} entries={EXPERIENCE[locale]} links={originLinks} />
+    <ResumeSection title={ui.resume.education} entries={EDUCATION[locale]} links={originLinks} />
     <ResumeSection title={ui.resume.projects} entries={PROJECTS[locale]} links={projectLinks} />
-
-    <section class="mt-12" data-kind={SKILLS[locale].some((s) => s.kind === "professional") ? "professional" : "personal"}>
-      <h2 class="meta m-0 border-b border-border pb-2 text-foreground">{ui.resume.skills}</h2>
-      <dl class="m-0 mt-6 grid gap-4">
-        {
-          SKILLS[locale].map((s) => (
-            <div class="sm:grid sm:grid-cols-[180px_1fr] sm:gap-4" data-kind={s.kind}>
-              <dt class="label text-meta-foreground">{s.label}</dt>
-              <dd class="body-base m-0 text-muted-foreground">{s.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
   </div>
 </Base>
 

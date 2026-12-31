@@ -5,12 +5,12 @@ import type { Entry } from "@/lib/resume";
 interface Props {
   title: string;
   entries: Entry[];
-  /** Pages about an entry, keyed by entry id; `label` is the second link, under the tools. */
+  /** Pages about an entry, keyed by project id; `label` is the second link, under the tools. */
   links?: Record<string, { href: string; label: string }>;
 }
 
 const { title, entries, links = {} } = Astro.props;
-const linkOf = (entry: Entry) => (entry.id ? links[entry.id] : undefined);
+const linkOf = ({ id = "", project = id }: Entry) => links[project];
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 ---
 

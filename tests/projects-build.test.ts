@@ -106,6 +106,20 @@ test("the resume promises a video only when there is one", () => {
   assert.ok(!read("resume/index.html").includes("See screenshots and video →"));
 });
 
+test("a role and a degree link to the project they led to", () => {
+  const cases = [
+    ["resume/index.html", "/projects/", "Research Collaborator", "Master(&#39;|')s degree in informatics engineering", "See"],
+    ["pt/curriculo/index.html", "/pt/projetos/", "Colaborador de investigação", "Mestrado em engenharia informática", "Ver"],
+  ];
+  for (const [file, base, role, degree, see] of cases) {
+    const html = read(file);
+    for (const [name, id, title] of [["RiverCure", "rivercure", role], ["Maestro", "maestro", degree]]) {
+      assert.match(html, new RegExp(`href="${base}${id}/"[^>]*>\\s*${title}`), `${file}: ${title}`);
+      assert.match(html, new RegExp(`href="${base}${id}/"[^>]*>\\s*${see} ${name} →`), `${file}: ${name}`);
+    }
+  }
+});
+
 test("home lists projects before the latest writing", () => {
   const html = read("index.html");
   const heading = html.search(/Things I(&#39;|')ve built/);
