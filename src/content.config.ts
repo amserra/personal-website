@@ -38,8 +38,10 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       summary: z.string(),
-      // Present means the project is live; without it the page says it no longer is.
+      // Present means the project is live; without it the page says it no longer is,
+      // or that it was a prototype.
       url: z.url().optional(),
+      prototype: z.boolean().default(false),
       video: z
         .object({
           // A file in public/videos/projects/, at most 25 MiB.

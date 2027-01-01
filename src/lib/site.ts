@@ -180,6 +180,7 @@ interface UiCopy {
   projects: {
     /** Shown instead of the visit link when the project has no `url`. */
     notLive: string;
+    prototype: string;
     visit: (name: string) => string;
     backToResume: string;
     homeHeading: string;
@@ -277,6 +278,7 @@ export const UI: Record<Locale, UiCopy> = {
     },
     projects: {
       notLive: "no longer live",
+      prototype: "prototype",
       visit: (name) => `Visit ${name}`,
       backToResume: "← back to the resume",
       homeHeading: "Things I've built",
@@ -384,6 +386,7 @@ export const UI: Record<Locale, UiCopy> = {
     },
     projects: {
       notLive: "já não está online",
+      prototype: "protótipo",
       visit: (name) => `Visitar ${name}`,
       backToResume: "← voltar ao currículo",
       homeHeading: "Coisas que construí",

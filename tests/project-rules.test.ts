@@ -34,6 +34,9 @@ test("names what differs between a project's two languages", () => {
     'Project "prazus" has a different url in en and pt.',
     'Project "prazus" has a different video file in en and pt.',
   ]);
+  assert.deepEqual(mismatchErrors("prazus", { prototype: true }, { prototype: false }), [
+    'Project "prazus" is a prototype in only one of en and pt.',
+  ]);
 });
 
 test("project routes translate both ways", () => {

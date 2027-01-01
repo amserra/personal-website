@@ -31,13 +31,16 @@ export function videoError(file: string, bytes: number | undefined): string | un
 
 interface Shared {
   url?: string;
+  prototype?: boolean;
   video?: { file: string };
 }
 
-/** Whether a project is live, and its recording, are facts: both languages must agree. */
+/** Whether a project is live or a prototype, and its recording, are facts: both languages must agree. */
 export function mismatchErrors(id: string, en: Shared, pt: Shared): string[] {
   const errors: string[] = [];
   if (en.url !== pt.url) errors.push(`Project "${id}" has a different url in en and pt.`);
+  if (en.prototype !== pt.prototype)
+    errors.push(`Project "${id}" is a prototype in only one of en and pt.`);
   if (en.video?.file !== pt.video?.file)
     errors.push(`Project "${id}" has a different video file in en and pt.`);
   return errors;
