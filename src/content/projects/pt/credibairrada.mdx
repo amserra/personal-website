@@ -1,9 +1,36 @@
 ---
 summary: O site de uma empresa de imobiliário, crédito e seguros em Anadia, em português e inglês.
 url: https://credibairrada.pt
-draft: true
+video:
+  file: credibairrada.mp4
+  poster: ../../../images/projects/credibairrada/poster.png
+  label: Percorrer a página inicial, preencher o formulário de simulação e mudar para inglês.
 ---
+
+import Screenshots from "@/components/Screenshots.astro";
+import home from "@/images/projects/credibairrada/home-pt.png";
+import services from "@/images/projects/credibairrada/services-pt.png";
+import phoneHome from "@/images/projects/credibairrada/phone-home-pt.png";
+import phoneMenu from "@/images/projects/credibairrada/phone-menu-pt.png";
+import phoneForm from "@/images/projects/credibairrada/phone-form-pt.png";
 
 A CrediBairrada trabalha em imobiliário, crédito e seguros, em Anadia. Construí o site, em português e em inglês.
 
 É um site estático em Astro, alojado na Cloudflare. O único código que corre num servidor trata do formulário de contacto, que valida cada pedido e envia um email ao escritório e outro ao visitante.
+
+O vídeo e as capturas de ecrã são do site online. O nome e os contactos no formulário são inventados, e não o enviei.
+
+<Screenshots
+  images={[
+    { src: home, alt: 'Página inicial com o título "As suas soluções de imobiliário, crédito e seguros na Bairrada" ao lado de uma fotografia de uma rua em Anadia.', caption: "A página inicial." },
+    { src: services, alt: "Três cartões, para imóveis, crédito e seguros, cada um com ligações para saber mais ou pedir uma simulação.", caption: "Os três serviços." },
+  ]}
+/>
+
+<Screenshots
+  images={[
+    { src: phoneHome, alt: "Página inicial no telemóvel, com botões para ligar e pedir simulação fixos no fundo.", caption: "A página inicial no telemóvel." },
+    { src: phoneMenu, alt: "Menu aberto no telemóvel, com as cinco páginas, a escolha de língua e um botão para ligar.", caption: "O menu." },
+    { src: phoneForm, alt: "Formulário de simulação de crédito no telemóvel, preenchido com dados inventados.", caption: "O formulário de simulação de crédito." },
+  ]}
+/>
