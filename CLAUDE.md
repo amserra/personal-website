@@ -4,7 +4,7 @@ Alexandre Serra's personal site: four tabs — blog, photography, me, resume. As
 
 ```bash
 pnpm dev      # localhost:4321
-pnpm build    # 33 pages (16 English, 16 Portuguese, plus the one bilingual 404)
+pnpm build    # 35 pages (17 English, 17 Portuguese, plus the one bilingual 404)
 pnpm check    # astro check — keep this at 0 errors, 0 warnings
 pnpm test     # project rules, plus real builds with fixture projects
 ```
