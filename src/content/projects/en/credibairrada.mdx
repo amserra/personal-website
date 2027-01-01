@@ -1,9 +1,36 @@
 ---
 summary: The website of a real estate, credit and insurance business in Anadia, in Portuguese and English.
 url: https://credibairrada.pt
-draft: true
+video:
+  file: credibairrada.mp4
+  poster: ../../../images/projects/credibairrada/poster.png
+  label: Looking through the home page, filling in the quote form and switching to English.
 ---
+
+import Screenshots from "@/components/Screenshots.astro";
+import home from "@/images/projects/credibairrada/home-en.png";
+import services from "@/images/projects/credibairrada/services-en.png";
+import phoneHome from "@/images/projects/credibairrada/phone-home-en.png";
+import phoneMenu from "@/images/projects/credibairrada/phone-menu-en.png";
+import phoneForm from "@/images/projects/credibairrada/phone-form-en.png";
 
 CrediBairrada works in real estate, credit and insurance in Anadia. I built its website in Portuguese and English.
 
 It is a static Astro site on Cloudflare. The only code that runs on a server handles the contact form, which checks each request and emails both the office and the visitor.
+
+The video and screenshots come from the live site. The name and contact details in the form are made up, and I did not send it.
+
+<Screenshots
+  images={[
+    { src: home, alt: 'Home page with the heading "Your real estate, credit and insurance solutions in Bairrada" beside a photo of a street in Anadia.', caption: "The home page." },
+    { src: services, alt: "Three cards, for real estate, credit and insurance, each with links to learn more or ask for a quote.", caption: "The three services." },
+  ]}
+/>
+
+<Screenshots
+  images={[
+    { src: phoneHome, alt: "Home page on a phone, with call and quote buttons fixed at the bottom.", caption: "The home page on a phone." },
+    { src: phoneMenu, alt: "Open menu on a phone, with the five pages, the language switch and a call button.", caption: "The menu." },
+    { src: phoneForm, alt: "Loan quote form on a phone, filled in with made-up details.", caption: "The loan quote form." },
+  ]}
+/>

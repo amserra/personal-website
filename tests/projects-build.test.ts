@@ -130,21 +130,26 @@ test("home lists projects before the latest writing", () => {
 
 // Only meaningful while every real project is a draft.
 const realProjects = "./src/content/projects";
-const allDrafts = ["en", "pt"].every((locale) =>
-  readdirSync(join(realProjects, locale)).every((file) =>
-    /^draft:\s*true\s*$/m.test(readFileSync(join(realProjects, locale, file), "utf8")),
-  ),
+const drafts = [
+  ["en", "projects"],
+  ["pt", "projetos"],
+].flatMap(([locale, section]) =>
+  readdirSync(join(realProjects, locale))
+    .filter((file) => /^draft:\s*true\s*$/m.test(readFileSync(join(realProjects, locale, file), "utf8")))
+    .map((file) => `${section}/${file.replace(/\.mdx$/, "")}/`),
 );
 
-test("drafts appear nowhere", { skip: !allDrafts && "a project is published" }, () => {
+test("drafts appear nowhere", { skip: drafts.length === 0 && "every project is published" }, () => {
   const real = build(realProjects);
   try {
-    for (const file of ["index.html", "resume/index.html", "pt/index.html", "pt/curriculo/index.html", "sitemap-0.xml"]) {
-      const text = readFileSync(join(real, file), "utf8");
-      assert.doesNotMatch(text, /\/projects\/|\/projetos\/|Things I(&#39;|')ve built|Coisas que construí/, file);
+    const pages = ["index.html", "resume/index.html", "pt/index.html", "pt/curriculo/index.html", "sitemap-0.xml"];
+    for (const draft of drafts) {
+      for (const file of pages) {
+        assert.ok(!readFileSync(join(real, file), "utf8").includes(`/${draft}`), `${file} links to ${draft}`);
+      }
+      assert.equal(existsSync(join(real, draft)), false, draft);
+      assert.equal(existsSync(join(real, "pt", draft)), false, draft);
     }
-    assert.equal(existsSync(join(real, "projects")), false);
-    assert.equal(existsSync(join(real, "pt/projetos")), false);
   } finally {
     rmSync(real, { recursive: true, force: true });
   }

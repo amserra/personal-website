@@ -11,6 +11,7 @@ Alexandre Serra is a full-stack software engineer based in Lisbon, Portugal, cur
 - [Photography](https://alexandreserra.com/photography/): photographs grouped by month.
 - [Me](https://alexandreserra.com/me/): a personal introduction.
 - [Resume](https://alexandreserra.com/resume/): work experience, education and projects; a PDF version is linked from the page.
+- Projects: some projects have their own page with screenshots and a video, at /projects/<name>/ (Portuguese: /pt/projetos/<name>/). They are linked from the home page and the resume.
 - [RSS feed](https://alexandreserra.com/rss.xml): all blog posts, English.
 
 ## Portuguese (europeu)
