@@ -1,9 +1,36 @@
 ---
 summary: Um assistente digital para advogados que responde a partir dos ficheiros do processo e da lei portuguesa.
 url: https://prazus.pt
-draft: true
+video:
+  file: prazus.mp4
+  poster: ../../../images/projects/prazus/poster.png
+  label: Adicionar um prazo a um processo e ver que dias foram contados.
 ---
+
+import Screenshots from "@/components/Screenshots.astro";
+import dashboard from "@/images/projects/prazus/dashboard.png";
+import deadline from "@/images/projects/prazus/deadline.png";
+import phoneDashboard from "@/images/projects/prazus/phone-dashboard.png";
+import phoneCase from "@/images/projects/prazus/phone-case.png";
+import phoneDeadline from "@/images/projects/prazus/phone-deadline.png";
 
 A Prazus é uma aplicação web para advogados. O assistente responde a perguntas com base nos dados do processo, nos ficheiros carregados e na legislação portuguesa, sempre dentro de um só utilizador e de um só processo.
 
 Também calcula prazos a partir do calendário oficial de férias judiciais e envia um resumo diário dos que estão a chegar.
+
+O vídeo e as capturas de ecrã são de uma cópia da aplicação a correr no meu computador. Os clientes, os processos e os ficheiros são inventados. O assistente não aparece, porque essa cópia não tem um modelo de IA ligado.
+
+<Screenshots
+  images={[
+    { src: dashboard, alt: "Painel com o número de processos, clientes e prazos, o próximo prazo, os processos recentes e um calendário de janeiro de 2027.", caption: "O painel geral." },
+    { src: deadline, alt: "Janela para adicionar um prazo, com a data de fim calculada, 21 de janeiro de 2027, e um calendário que assinala os dias contados, o feriado e as férias judiciais.", caption: "Um novo prazo, com os dias que contam." },
+  ]}
+/>
+
+<Screenshots
+  images={[
+    { src: phoneDashboard, alt: "Painel no telemóvel, com os quatro totais e o próximo prazo.", caption: "O painel geral no telemóvel." },
+    { src: phoneCase, alt: "Página de um processo no telemóvel, com os dois prazos e os dados do processo.", caption: "Um processo." },
+    { src: phoneDeadline, alt: "Janela do prazo no telemóvel, com a data de fim calculada por cima do calendário.", caption: "O calendário do prazo." },
+  ]}
+/>

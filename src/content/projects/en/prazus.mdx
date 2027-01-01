@@ -1,9 +1,36 @@
 ---
 summary: A digital assistant for lawyers that answers from their case files and Portuguese law.
 url: https://prazus.pt
-draft: true
+video:
+  file: prazus.mp4
+  poster: ../../../images/projects/prazus/poster.png
+  label: Adding a deadline to a case and seeing which days were counted.
 ---
+
+import Screenshots from "@/components/Screenshots.astro";
+import dashboard from "@/images/projects/prazus/dashboard.png";
+import deadline from "@/images/projects/prazus/deadline.png";
+import phoneDashboard from "@/images/projects/prazus/phone-dashboard.png";
+import phoneCase from "@/images/projects/prazus/phone-case.png";
+import phoneDeadline from "@/images/projects/prazus/phone-deadline.png";
 
 Prazus is a web app for lawyers. Its assistant answers questions using the case data, the uploaded files and Portuguese legislation, and stays within one user and one case.
 
 It also calculates deadlines from the official court holiday calendar, and sends a daily digest of the ones coming up.
+
+The video and screenshots come from a copy of the app running on my computer. The clients, cases and files are made up. The assistant is not shown, because that copy has no AI model connected.
+
+<Screenshots
+  images={[
+    { src: dashboard, alt: "Dashboard with counts of cases, clients and deadlines, the next deadline, recent cases and a calendar for January 2027.", caption: "The dashboard." },
+    { src: deadline, alt: "Window for adding a deadline, with the end date of 21 January 2027 worked out and a calendar marking the counted days, the public holiday and the court holidays.", caption: "A new deadline, with the days that count." },
+  ]}
+/>
+
+<Screenshots
+  images={[
+    { src: phoneDashboard, alt: "Dashboard on a phone, with the four counts and the next deadline.", caption: "The dashboard on a phone." },
+    { src: phoneCase, alt: "Case page on a phone, with its two deadlines and the case details.", caption: "A case." },
+    { src: phoneDeadline, alt: "Deadline window on a phone, with the calculated end date above the calendar.", caption: "The deadline calendar." },
+  ]}
+/>
