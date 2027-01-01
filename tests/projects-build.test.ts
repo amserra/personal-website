@@ -54,6 +54,15 @@ test("the Portuguese page is translated and links back", () =>
     "/projects/sportsin/",
   ));
 
+test("a prototype is labelled as one, not as no longer live", () => {
+  const en = read("projects/rivercure/index.html");
+  const pt = read("pt/projetos/rivercure/index.html");
+  includes(en, "<span>prototype</span>");
+  includes(pt, "<span>protótipo</span>");
+  assert.ok(!en.includes("no longer live"));
+  assert.ok(!pt.includes("já não está online"));
+});
+
 test("screenshots carry alt text, captions and their shape", () => {
   const html = read("projects/sportsin/index.html");
   const count = (part: string) => html.split(part).length - 1;

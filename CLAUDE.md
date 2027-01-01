@@ -4,7 +4,7 @@ Alexandre Serra's personal site: four tabs — blog, photography, me, resume. As
 
 ```bash
 pnpm dev      # localhost:4321
-pnpm build    # 35 pages (17 English, 17 Portuguese, plus the one bilingual 404)
+pnpm build    # 37 pages (18 English, 18 Portuguese, plus the one bilingual 404)
 pnpm check    # astro check — keep this at 0 errors, 0 warnings
 pnpm test     # project rules, plus real builds with fixture projects
 ```
@@ -52,7 +52,7 @@ Type styles are classes in `global.css`: `display-xl/l/m/s`, `body-l`, `body-bas
 ```
 src/content/blog/en/<file>.mdx    # title, date, summary, category, slug?, draft?
 src/content/blog/pt/<file>.mdx    # same filename, same schema, PT-PT translation
-src/content/projects/<locale>/<id>.mdx  # a project's story: summary, url?, video?, draft?
+src/content/projects/<locale>/<id>.mdx  # a project's story: summary, url?, prototype?, video?, draft?
 src/content.config.ts             # schema (glob loader, id = "<locale>/<slug>")
 src/lib/resume.ts                 # resume data per locale — the single source for the page and the downloadable CV
 src/lib/cv-pdf.ts                 # builds the CV PDF in the browser (jsPDF) from resume.ts
@@ -71,8 +71,8 @@ The resume's facts come from the CV and nothing else (four projects, RiverCure, 
 
 A project page lives at `/projects/<id>/` and `/pt/projetos/<id>/`. There is no projects tab and no index page: pages are reached from the resume and from "Things I've built" on the home page, and both appear only for published projects.
 
-- **To add one:** give its `PROJECTS` entries in `resume.ts` an `id` (both locales), then write `en/<id>.mdx` and `pt/<id>.mdx`. Name, description, period and tech come from `resume.ts`; don't repeat them in the frontmatter. `draft: true` hides the project everywhere. The build fails if a published project lacks a translation or a resume entry, or if its `url` or video file differs between languages.
-- `url` means the project is live and shows a visit link; without it the page says "no longer live".
+- **To add one:** give its `PROJECTS` entries in `resume.ts` an `id` (both locales), then write `en/<id>.mdx` and `pt/<id>.mdx`. Name, description, period and tech come from `resume.ts`; don't repeat them in the frontmatter. `draft: true` hides the project everywhere. The build fails if a published project lacks a translation or a resume entry, or if its `url`, `prototype` or video file differs between languages.
+- `url` means the project is live and shows a visit link; without it the page says "no longer live", or "prototype" with `prototype: true` (for one that was never online).
 - **Screenshots** go in `src/images/projects/<id>/` and are placed with `<Screenshots images={[{ src, alt, caption }]} />`, imported in the MDX. Tall ones sit two to a row on a phone and three from `sm`; wide ones fill the column.
 - **Video** is an MP4 (H.264, silent) in `public/videos/projects/`, named in the `video` frontmatter with a `poster` and a `label` (its caption). Cloudflare refuses files over 25 MiB, so the build does too; aim for under 10 MB, since it also lives in git.
 - `PROJECTS_DIR` points the collection at another folder. Only the tests set it.

@@ -17,7 +17,7 @@ const { page, entry } = Astro.props.project;
 const { Content } = await render(page);
 const locale = (Astro.currentLocale as Locale) ?? DEFAULT_LOCALE;
 const ui = UI[locale].projects;
-const { summary, url, video } = page.data;
+const { summary, url, prototype, video } = page.data;
 ---
 
 <Base title={`${entry.role} — Alexandre Serra`} description={summary} active="resume">
@@ -28,7 +28,7 @@ const { summary, url, video } = page.data;
         !url && (
           <>
             <span aria-hidden="true">·</span>
-            <span>{ui.notLive}</span>
+            <span>{prototype ? ui.prototype : ui.notLive}</span>
           </>
         )
       }

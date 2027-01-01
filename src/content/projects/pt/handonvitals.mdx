@@ -1,8 +1,27 @@
 ---
-summary: Um dispositivo médico que mede cinco sinais vitais, e o software para guardar e consultar os resultados.
-draft: true
+summary: Um protótipo de dispositivo médico que mede cinco sinais vitais, e o software para guardar e consultar os resultados.
+video:
+  file: handonvitals.mp4
+  poster: ../../../images/projects/handonvitals/poster.png
+  label: Entrar com um código enviado por email, abrir as leituras de um utente e ver o histórico da temperatura.
+prototype: true
 ---
 
-O HandOnVitals era um dispositivo médico que media cinco sinais vitais. Construí o backend em Django que guardava as medições, e uma aplicação em Svelte para visualizar e gerir os resultados.
+import Screenshots from "@/components/Screenshots.astro";
+import reading from "@/images/projects/handonvitals/reading.png";
+import history from "@/images/projects/handonvitals/history.png";
+
+O HandOnVitals era um protótipo de dispositivo médico que media cinco sinais vitais. Construí o backend em Django que guardava as medições, e uma aplicação em Svelte para visualizar e gerir os resultados.
+
+Na aplicação, um médico entra com uma palavra-passe e um código enviado por email, e procura o utente pelo número de saúde. A aplicação mostra a última leitura, qualquer uma anterior e um gráfico de cada medição ao longo do tempo. Cada leitura recebe uma pontuação baseada na NEWS2, uma escala que os hospitais usam para detetar doentes que estão a piorar.
 
 Também geri uma bolsa de 8.000 € que apoiou o desenvolvimento do projeto.
+
+O vídeo e as capturas de ecrã são da aplicação web a correr no meu computador, com um médico, um utente e leituras inventados. Corrigi neles a unidade da frequência cardíaca: a original dizia batimentos por segundo. A aplicação mostra quatro dos cinco sinais vitais; a frequência respiratória é guardada, mas não aparece.
+
+<Screenshots
+  images={[
+    { src: reading, alt: "Leitura de 24 de dezembro de 2026, com a frequência cardíaca, a temperatura, a pressão arterial e a oximetria em quatro cartões, e uma pontuação NEWS2 de 4 por baixo.", caption: "Uma leitura anterior e a sua pontuação." },
+    { src: history, alt: "Gráfico de linha da temperatura corporal ao longo de duas semanas, a subir de 36,5 para 38,6 °C e a descer de novo.", caption: "O histórico da temperatura." },
+  ]}
+/>

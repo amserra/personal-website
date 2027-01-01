@@ -1,8 +1,27 @@
 ---
-summary: A medical device that measures five vital signs, and the software to store and read its results.
-draft: true
+summary: A prototype medical device that measures five vital signs, and the software to store and read its results.
+video:
+  file: handonvitals.mp4
+  poster: ../../../images/projects/handonvitals/poster.png
+  label: Signing in with an emailed code, opening a patient's readings and checking the temperature history.
+prototype: true
 ---
 
-HandOnVitals was a medical device that measured five vital signs. I built the Django backend that stored its measurements, and a Svelte application to visualise and manage the results.
+import Screenshots from "@/components/Screenshots.astro";
+import reading from "@/images/projects/handonvitals/reading.png";
+import history from "@/images/projects/handonvitals/history.png";
+
+HandOnVitals was a prototype medical device that measured five vital signs. I built the Django backend that stored its measurements, and a Svelte application to visualise and manage the results.
+
+In the app, a doctor signs in with a password and a code sent by email, then looks up a patient by health number. It shows the latest reading, any earlier one, and a chart of each measurement over time. Each reading gets a score based on NEWS2, a scale hospitals use to spot patients who are getting worse.
 
 I also managed an €8.000 grant that supported the project's development.
+
+The video and screenshots come from the web app running on my computer, with a made-up doctor, patient and readings. I corrected the heart rate unit for them: the original said beats per second. The app shows four of the five vital signs; breathing rate is stored but not shown.
+
+<Screenshots
+  images={[
+    { src: reading, alt: "Reading from 24 December 2026, with heart rate, temperature, blood pressure and blood oxygen on four cards, and a NEWS2 score of 4 below.", caption: "An earlier reading and its score." },
+    { src: history, alt: "Line chart of body temperature over two weeks, rising from 36.5 to 38.6 °C and back down.", caption: "The temperature history." },
+  ]}
+/>
