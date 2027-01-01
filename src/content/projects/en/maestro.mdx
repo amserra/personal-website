@@ -1,0 +1,29 @@
+---
+summary: A platform for gathering data from the web, filtering it and classifying it, built for my Master's dissertation.
+video:
+  file: maestro.mp4
+  poster: ../../../images/projects/maestro/poster.png
+  label: "Running a search for flooded streets: gathering photos, reviewing them and classifying them."
+draft: true
+---
+
+import Screenshots from "@/components/Screenshots.astro";
+import review from "@/images/projects/maestro/review.png";
+import pipeline from "@/images/projects/maestro/pipeline.png";
+import results from "@/images/projects/maestro/results.png";
+import components from "@/images/projects/maestro/components.png";
+
+Maestro gathers data from several sources on the internet, such as Bing and Twitter, removes what isn't relevant, classifies the rest and sends the results to another service. Each search is set up as a reusable configuration, called a search context.
+
+I built it for my Master's dissertation. It is described in two papers: [the platform](https://doi.org/10.62036/isd.2022.26), from the Information Systems Development conference, and [its evaluation](https://doi.org/10.1016/j.ipm.2023.103458), in Information Processing & Management. The [code](https://github.com/amserra/Maestro) is public.
+
+The video and screenshots come from a copy running on my computer, and the wait for the classifier is sped up. I supplied the photos, which are in the public domain, because Bing and Twitter need access keys. The labels are what the object detector returned.
+
+<Screenshots
+  images={[
+    { src: review, alt: "Grid of gathered photos with a checkbox on each; two that are off topic are unticked and greyed out.", caption: "Reviewing what was gathered before it is classified." },
+    { src: pipeline, alt: "Seven stages in a row, from fetching URLs to providing the data, with classification in progress.", caption: "The stages of a search." },
+    { src: results, alt: "Grid of flood photos, each with the objects found in it, such as car, truck, boat and person.", caption: "The results, with the objects found in each photo." },
+    { src: components, alt: "Lists of the available fetchers, gatherers, post-processors, filters, classifiers and the provider.", caption: "The components a search can use." },
+  ]}
+/>

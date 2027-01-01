@@ -171,12 +171,23 @@ interface UiCopy {
     experience: string;
     education: string;
     projects: string;
-    skills: string;
     tools: string;
     /** Label for the professional/full view toggle, and its two options. */
     viewLabel: string;
     viewProfessional: string;
     viewFull: string;
+  };
+  projects: {
+    /** Shown instead of the visit link when the project has no `url`. */
+    notLive: string;
+    visit: (name: string) => string;
+    backToResume: string;
+    homeHeading: string;
+    /** The resume's link to a project page, with and without a video on it. */
+    seeWithVideo: string;
+    seeScreenshots: string;
+    /** The link from the role or degree a project came from. */
+    see: (name: string) => string;
   };
   photography: {
     title: string;
@@ -249,7 +260,7 @@ export const UI: Record<Locale, UiCopy> = {
       title: "Resume",
       metaTitle: "Resume: full-stack software engineer",
       metaDescription:
-        "Full-stack software engineer, currently in Lisbon. Experience, education, projects and skills.",
+        "Full-stack software engineer, currently in Lisbon. Experience, education and projects.",
       subtitle:
         "Full-stack software engineer, currently in Lisbon. Available as a PDF if you prefer it that way.",
       downloadCvProfessional: "Download professional CV (PDF)",
@@ -259,11 +270,19 @@ export const UI: Record<Locale, UiCopy> = {
       experience: "Experience",
       education: "Education",
       projects: "Projects",
-      skills: "Skills",
       tools: "Tools",
       viewLabel: "Resume view",
       viewProfessional: "professional",
       viewFull: "full",
+    },
+    projects: {
+      notLive: "no longer live",
+      visit: (name) => `Visit ${name}`,
+      backToResume: "← back to the resume",
+      homeHeading: "Things I've built",
+      seeWithVideo: "See screenshots and video →",
+      seeScreenshots: "See screenshots →",
+      see: (name) => `See ${name} →`,
     },
     photography: {
       title: "Photography",
@@ -348,7 +367,7 @@ export const UI: Record<Locale, UiCopy> = {
       title: "Currículo",
       metaTitle: "Currículo: engenheiro de software full-stack",
       metaDescription:
-        "Engenheiro de software full-stack em Lisboa. Experiência, formação, projetos e competências.",
+        "Engenheiro de software full-stack em Lisboa. Experiência, formação e projetos.",
       subtitle:
         "Engenheiro de software full-stack em Lisboa. Disponível em PDF, se preferires assim.",
       downloadCvProfessional: "Descarregar CV profissional (PDF)",
@@ -358,11 +377,19 @@ export const UI: Record<Locale, UiCopy> = {
       experience: "Experiência",
       education: "Formação",
       projects: "Projetos",
-      skills: "Competências",
       tools: "Ferramentas",
       viewLabel: "Vista do currículo",
       viewProfessional: "profissional",
       viewFull: "completo",
+    },
+    projects: {
+      notLive: "já não está online",
+      visit: (name) => `Visitar ${name}`,
+      backToResume: "← voltar ao currículo",
+      homeHeading: "Coisas que construí",
+      seeWithVideo: "Ver capturas de ecrã e vídeo →",
+      seeScreenshots: "Ver capturas de ecrã →",
+      see: (name) => `Ver ${name} →`,
     },
     photography: {
       title: "Fotografia",

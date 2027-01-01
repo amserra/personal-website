@@ -1,4 +1,5 @@
-// Every fact here comes from the CV. Bullets are tightened to the design system's
+// Every fact here comes from the CV, except the RiverCure, Maestro, RALVT and
+// CrediBairrada projects, whose facts come from their repos. Bullets are tightened to the design system's
 // rules — verb first, outcome named — but no fact is added. This file also feeds the
 // downloadable PDF (cv-pdf.ts), so it is the one place to edit the resume.
 // The CV's phone number is deliberately left off a public page.
@@ -9,6 +10,10 @@ import type { Locale } from "@/lib/site";
 export type Kind = "professional" | "personal";
 
 export interface Entry {
+  /** Projects only: matches the filename of the project's page in src/content/projects/. */
+  id?: string;
+  /** Experience and education only: the id of the project it led to, whose page it links to. */
+  project?: string;
   role: string;
   org?: string;
   location?: string;
@@ -63,6 +68,7 @@ export const EXPERIENCE: Record<Locale, Entry[]> = {
     },
     {
       role: "Research Collaborator",
+      project: "rivercure",
       org: "INESC-ID",
       location: "Hybrid to Lisbon, Portugal",
       period: "Feb 2021 — May 2022",
@@ -126,6 +132,7 @@ export const EXPERIENCE: Record<Locale, Entry[]> = {
     },
     {
       role: "Colaborador de investigação",
+      project: "rivercure",
       org: "INESC-ID",
       location: "Remoto para Lisboa",
       period: "Fev 2021 — Mai 2022",
@@ -153,6 +160,7 @@ export const EDUCATION: Record<Locale, Entry[]> = {
   en: [
     {
       role: "Master's degree in informatics engineering",
+      project: "maestro",
       org: "Instituto Superior Técnico",
       period: "Sep 2020 — Nov 2022",
       kind: "professional",
@@ -167,6 +175,7 @@ export const EDUCATION: Record<Locale, Entry[]> = {
   pt: [
     {
       role: "Mestrado em engenharia informática",
+      project: "maestro",
       org: "Instituto Superior Técnico",
       period: "Set 2020 — Nov 2022",
       kind: "professional",
@@ -183,6 +192,18 @@ export const EDUCATION: Record<Locale, Entry[]> = {
 export const PROJECTS: Record<Locale, Entry[]> = {
   en: [
     {
+      id: "credibairrada",
+      role: "CrediBairrada",
+      org: "Website for a real estate, credit and insurance business",
+      period: "Nov 2026 — Dec 2026",
+      kind: "personal",
+      bullets: [
+        "Built a static site in Portuguese and English, with a contact form that emails the office and the visitor.",
+      ],
+      tech: ["Astro", "Cloudflare Workers"],
+    },
+    {
+      id: "prazus",
       role: "Prazus",
       org: "An AI-powered digital assistant for lawyers",
       period: "Jun 2025 - present",
@@ -195,6 +216,40 @@ export const PROJECTS: Record<Locale, Entry[]> = {
       tech: ["React", "Tanstack Start"],
     },
     {
+      id: "ralvt",
+      role: "RALVT",
+      org: "Website for the Lisbon and Tagus Valley stranding network",
+      period: "Mar 2023 — Sep 2024",
+      kind: "personal",
+      bullets: [
+        "Built a website where people report stranded animals and see strandings on a map.",
+      ],
+      tech: ["SvelteKit", "Supabase"],
+    },
+    {
+      id: "maestro",
+      role: "Maestro",
+      org: "Data gathering and classification platform",
+      period: "Jan 2022 — Nov 2022",
+      kind: "personal",
+      bullets: [
+        "Designed and built the platform for my Master's dissertation, and described it in two published papers.",
+      ],
+      tech: ["Django", "Celery"],
+    },
+    {
+      id: "rivercure",
+      role: "RiverCure",
+      org: "Research portal for flood forecasting",
+      period: "Feb 2021 — May 2022",
+      kind: "personal",
+      bullets: [
+        "Shipped features on the Django portal as part of the research team at INESC-ID.",
+      ],
+      tech: ["Django", "Python"],
+    },
+    {
+      id: "handonvitals",
       role: "HandOnVitals",
       org: "Medical device measuring five vital signs",
       period: "Jan 2021 — Dec 2022",
@@ -206,6 +261,7 @@ export const PROJECTS: Record<Locale, Entry[]> = {
       tech: ["Django", "Svelte"],
     },
     {
+      id: "sportsin",
       role: "SportsIn",
       org: "Sports events aggregator",
       period: "Sep 2019 — Jun 2025",
@@ -219,6 +275,18 @@ export const PROJECTS: Record<Locale, Entry[]> = {
   ],
   pt: [
     {
+      id: "credibairrada",
+      role: "CrediBairrada",
+      org: "Site de uma empresa de imobiliário, crédito e seguros",
+      period: "Nov 2026 — Dez 2026",
+      kind: "personal",
+      bullets: [
+        "Construí um site estático em português e inglês, com um formulário de contacto que envia email ao escritório e ao visitante.",
+      ],
+      tech: ["Astro", "Cloudflare Workers"],
+    },
+    {
+      id: "prazus",
       role: "Prazus",
       org: "Assistente digital com IA para advogados",
       period: "Jun 2025 - presente",
@@ -231,6 +299,40 @@ export const PROJECTS: Record<Locale, Entry[]> = {
       tech: ["React", "Tanstack Start"],
     },
     {
+      id: "ralvt",
+      role: "RALVT",
+      org: "Site da Rede de Arrojamentos de Lisboa e Vale do Tejo",
+      period: "Mar 2023 — Set 2024",
+      kind: "personal",
+      bullets: [
+        "Construí um site onde se reportam animais arrojados e se veem os arrojamentos num mapa.",
+      ],
+      tech: ["SvelteKit", "Supabase"],
+    },
+    {
+      id: "maestro",
+      role: "Maestro",
+      org: "Plataforma de recolha e classificação de dados",
+      period: "Jan 2022 — Nov 2022",
+      kind: "personal",
+      bullets: [
+        "Desenhei e construí a plataforma para a minha dissertação de mestrado, e descrevi-a em dois artigos publicados.",
+      ],
+      tech: ["Django", "Celery"],
+    },
+    {
+      id: "rivercure",
+      role: "RiverCure",
+      org: "Portal de investigação para previsão de cheias",
+      period: "Fev 2021 — Mai 2022",
+      kind: "personal",
+      bullets: [
+        "Lancei funcionalidades no portal em Django, integrado na equipa de investigação do INESC-ID.",
+      ],
+      tech: ["Django", "Python"],
+    },
+    {
+      id: "handonvitals",
       role: "HandOnVitals",
       org: "Dispositivo médico que mede cinco sinais vitais",
       period: "Jan 2021 — Dez 2022",
@@ -242,6 +344,7 @@ export const PROJECTS: Record<Locale, Entry[]> = {
       tech: ["Django", "Svelte"],
     },
     {
+      id: "sportsin",
       role: "SportsIn",
       org: "Agregador de eventos desportivos",
       period: "Set 2019 — Jun 2025",
@@ -251,62 +354,6 @@ export const PROJECTS: Record<Locale, Entry[]> = {
         "Criei o serviço web em Django que os organizadores usam para adicionar e gerir os seus eventos.",
       ],
       tech: ["Flutter", "Django", "React"],
-    },
-  ],
-};
-
-export interface Skill {
-  label: string;
-  value: string;
-  /** `personal` items appear only in the full view. Required, so none is left untagged. */
-  kind: Kind;
-}
-
-export const SKILLS: Record<Locale, Skill[]> = {
-  en: [
-    {
-      label: "Languages",
-      value: "Portuguese (native), English (proficient), Spanish (conversational)",
-      kind: "personal",
-    },
-    {
-      label: "Programming",
-      value:
-        "Javascript, Typescript, Node.JS, React, Angular, .NET, C#, Java, Python, Django, TailwindCSS",
-      kind: "professional",
-    },
-    {
-      label: "Sports",
-      value: "Water polo, running, gym. Looking to start surfing, tennis and calisthenics",
-      kind: "personal",
-    },
-    {
-      label: "Hobbies",
-      value: "Pokémon TCG, travelling, photography, reading",
-      kind: "personal",
-    },
-  ],
-  pt: [
-    {
-      label: "Idiomas",
-      value: "Português (nativo), inglês (fluente), espanhol (conversação), italiano (básico)",
-      kind: "personal",
-    },
-    {
-      label: "Programação",
-      value:
-        "Javascript, Typescript, Node.JS, React, Angular, .NET, C#, Java, Python, Django, TailwindCSS",
-      kind: "professional",
-    },
-    {
-      label: "Desporto",
-      value: "Polo aquático, corrida, ginásio. À procura de começar a surfar, ténis e calistenia",
-      kind: "personal",
-    },
-    {
-      label: "Hobbies",
-      value: "Cartas pokémon, viajar, fotografia, ler",
-      kind: "personal",
     },
   ],
 };

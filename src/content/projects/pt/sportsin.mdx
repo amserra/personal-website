@@ -1,0 +1,34 @@
+---
+summary: Uma aplicação móvel para encontrar eventos desportivos próximos, e o serviço web que os organizadores usavam para os adicionar.
+video:
+  file: sportsin.mp4
+  poster: ../../../images/projects/sportsin/poster.png
+  label: Encontrar um jogo no mapa e guardá-lo nos favoritos.
+draft: true
+---
+
+import Screenshots from "@/components/Screenshots.astro";
+import eventsList from "@/images/projects/sportsin/events-list.png";
+import eventsMap from "@/images/projects/sportsin/events-map.png";
+import match from "@/images/projects/sportsin/match.png";
+import managerEvents from "@/images/projects/sportsin/manager-events.png";
+import managerResult from "@/images/projects/sportsin/manager-result.png";
+
+O SportsIn era uma aplicação móvel em Flutter que agregava eventos desportivos e permitia às pessoas procurar eventos próximos, por mapa ou lista. Os organizadores adicionavam e geriam os seus eventos através de um serviço web em Django.
+
+O vídeo e as capturas de ecrã são de uma cópia a correr no meu computador. Os clubes, os jogos e os resultados são inventados.
+
+<Screenshots
+  images={[
+    { src: eventsList, alt: "Jogos de futebol de um dia, agrupados por competição, com um assinalado como em direto.", caption: "Os eventos de um dia, em lista." },
+    { src: eventsMap, alt: "Mapa da zona de Lisboa com um marcador por recinto e um cartão para o selecionado.", caption: "O mesmo dia, no mapa." },
+    { src: match, alt: "Página de um jogo com os dois clubes, a data, a competição, o recinto e a cidade.", caption: "Um jogo." },
+  ]}
+/>
+
+<Screenshots
+  images={[
+    { src: managerEvents, alt: "Tabela dos eventos de um organizador, com data, competição, equipas e visualizações.", caption: "Os eventos de um organizador no gestor web." },
+    { src: managerResult, alt: "Formulário para definir o resultado de um jogo, com os golos no final e ao intervalo.", caption: "Definir um resultado." },
+  ]}
+/>

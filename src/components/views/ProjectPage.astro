@@ -1,0 +1,71 @@
+---
+import Base from "@/layouts/Base.astro";
+import { render } from "astro:content";
+import ButtonLink from "@/components/ButtonLink.astro";
+import ProjectVideo from "@/components/ProjectVideo.astro";
+import Prose from "@/components/Prose.astro";
+import TechList from "@/components/TechList.astro";
+import type { Project } from "@/lib/projects";
+import { UI, DEFAULT_LOCALE, withLocale } from "@/lib/site";
+import type { Locale } from "@/lib/site";
+
+interface Props {
+  project: Project;
+}
+
+const { page, entry } = Astro.props.project;
+const { Content } = await render(page);
+const locale = (Astro.currentLocale as Locale) ?? DEFAULT_LOCALE;
+const ui = UI[locale].projects;
+const { summary, url, video } = page.data;
+---
+
+<Base title={`${entry.role} — Alexandre Serra`} description={summary} active="resume">
+  <article>
+    <div class="meta flex flex-wrap items-center gap-3 text-meta-foreground">
+      <span>{entry.period}</span>
+      {
+        !url && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{ui.notLive}</span>
+          </>
+        )
+      }
+    </div>
+
+    <h1 class="display-l mt-3 mb-0 font-serif text-foreground">{entry.role}</h1>
+    {entry.org && <p class="body-base m-0 mt-2 text-muted-foreground">{entry.org}</p>}
+    {entry.tech && <TechList tech={entry.tech} />}
+    {
+      url && (
+        <ButtonLink href={url} variant="outline" class="mt-6">
+          {ui.visit(entry.role)}
+        </ButtonLink>
+      )
+    }
+
+    {
+      video && (
+        <div class="mt-8">
+          <ProjectVideo {...video} />
+        </div>
+      )
+    }
+
+    <div class="mt-8">
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+  </article>
+
+  <nav class="mt-16 border-t border-border pt-6">
+    <a
+      href={withLocale("/resume", locale)}
+      class="label text-primary no-underline hover:text-primary-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    >
+      {ui.backToResume}
+    </a>
+  </nav>
+</Base>

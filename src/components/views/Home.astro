@@ -4,6 +4,7 @@ import PostRow from "@/components/PostRow.astro";
 import ButtonLink from "@/components/ButtonLink.astro";
 import Subscribe from "@/components/Subscribe.astro";
 import { getPosts, postPath } from "@/lib/blog";
+import { getProjects } from "@/lib/projects";
 import { SITE, UI, DEFAULT_LOCALE, withLocale } from "@/lib/site";
 import type { Locale } from "@/lib/site";
 
@@ -13,6 +14,7 @@ const ui = UI[locale];
 
 const posts = await getPosts(locale);
 const latest = posts.slice(0, 3);
+const projects = await getProjects(locale);
 ---
 
 <Base title={site.homeTitle} active="home">
@@ -28,6 +30,29 @@ const latest = posts.slice(0, 3);
   </section>
 
   <Subscribe />
+
+  {
+    projects.length > 0 && (
+      <section class="mt-16">
+        <h2 class="meta m-0 border-b border-border pb-2 text-foreground">{ui.projects.homeHeading}</h2>
+        <ul class="m-0 mt-6 list-none p-0">
+          {projects.map(({ href, page, entry }) => (
+            <li class="border-t border-border first:border-t-0">
+              <a
+                href={href}
+                class="group -mx-4 block rounded-lg p-4 no-underline transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                <h3 class="display-s m-0 font-serif text-foreground transition-colors group-hover:text-primary-strong">
+                  {entry.role}
+                </h3>
+                <p class="body-base m-0 mt-2 text-muted-foreground">{page.data.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   <section class="mt-16">
     <h2 class="meta m-0 border-b border-border pb-2 text-foreground">{ui.home.latestWriting}</h2>

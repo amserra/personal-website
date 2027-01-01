@@ -26,4 +26,31 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+  // Entry id is "<locale>/<id>", where <id> matches an entry in resume.ts and is
+  // the URL segment in both locales. PROJECTS_DIR exists so the build test can
+  // use its own fixtures.
+  loader: glob({
+    pattern: "**/*.mdx",
+    base: process.env.PROJECTS_DIR ?? "./src/content/projects",
+    generateId: ({ entry }) => entry.replace(/\.mdx$/, ""),
+  }),
+  schema: ({ image }) =>
+    z.object({
+      summary: z.string(),
+      // Present means the project is live; without it the page says it no longer is.
+      url: z.url().optional(),
+      video: z
+        .object({
+          // A file in public/videos/projects/, at most 25 MiB.
+          file: z.string().regex(/^[a-z0-9-]+\.mp4$/),
+          poster: image(),
+          // What the recording shows: the visible caption and the player's name.
+          label: z.string(),
+        })
+        .optional(),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { blog, projects };

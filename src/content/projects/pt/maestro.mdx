@@ -1,0 +1,29 @@
+---
+summary: Uma plataforma para recolher dados da internet, filtrá-los e classificá-los, feita para a minha dissertação de mestrado.
+video:
+  file: maestro.mp4
+  poster: ../../../images/projects/maestro/poster.png
+  label: "Uma pesquisa de ruas inundadas: recolher as fotografias, revê-las e classificá-las."
+draft: true
+---
+
+import Screenshots from "@/components/Screenshots.astro";
+import review from "@/images/projects/maestro/review.png";
+import pipeline from "@/images/projects/maestro/pipeline.png";
+import results from "@/images/projects/maestro/results.png";
+import components from "@/images/projects/maestro/components.png";
+
+O Maestro recolhe dados de várias fontes na internet, como o Bing e o Twitter, remove o que não é relevante, classifica o resto e envia os resultados para outro serviço. Cada pesquisa é definida numa configuração reutilizável, chamada contexto de pesquisa.
+
+Construí-o para a minha dissertação de mestrado. Está descrito em dois artigos, em inglês: [a plataforma](https://doi.org/10.62036/isd.2022.26), da conferência Information Systems Development, e [a sua avaliação](https://doi.org/10.1016/j.ipm.2023.103458), na Information Processing & Management. O [código](https://github.com/amserra/Maestro) é público.
+
+O vídeo e as capturas de ecrã são de uma cópia a correr no meu computador, e a espera pelo classificador está acelerada. Fui eu que forneci as fotografias, que são do domínio público, porque o Bing e o Twitter exigem chaves de acesso. As etiquetas são as que o detetor de objetos devolveu.
+
+<Screenshots
+  images={[
+    { src: review, alt: "Grelha de fotografias recolhidas, cada uma com uma caixa de seleção; duas fora do tema estão desmarcadas e a cinzento.", caption: "Rever o que foi recolhido antes de ser classificado." },
+    { src: pipeline, alt: "Sete etapas em linha, da obtenção de URLs ao envio dos dados, com a classificação em curso.", caption: "As etapas de uma pesquisa." },
+    { src: results, alt: "Grelha de fotografias de cheias, cada uma com os objetos encontrados, como carro, camião, barco e pessoa.", caption: "Os resultados, com os objetos encontrados em cada fotografia." },
+    { src: components, alt: "Listas dos componentes disponíveis para obter, recolher, pós-processar, filtrar, classificar e enviar dados.", caption: "Os componentes que uma pesquisa pode usar." },
+  ]}
+/>
