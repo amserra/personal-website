@@ -1,9 +1,31 @@
 ---
 summary: O site da Rede de Arrojamentos de Lisboa e Vale do Tejo, onde qualquer pessoa pode reportar um animal arrojado.
 url: https://ralvt.pt
-draft: true
+video:
+  file: ralvt.mp4
+  poster: ../../../images/projects/ralvt/poster.png
+  label: Reportar um golfinho arrojado e ver depois o mapa de arrojamentos e a página das espécies.
 ---
+
+import Screenshots from "@/components/Screenshots.astro";
+import map from "@/images/projects/ralvt/map.png";
+import phoneHome from "@/images/projects/ralvt/phone-home.png";
+import phoneSpecies from "@/images/projects/ralvt/phone-species.png";
+import phoneReport from "@/images/projects/ralvt/phone-report.png";
 
 A RALVT é a Rede de Arrojamentos de Lisboa e Vale do Tejo. No site é possível reportar um animal arrojado ou um avistamento, ver os arrojamentos num mapa, e ler sobre as espécies e o que fazer.
 
+O formulário pede a praia, um ponto no mapa, a data, a espécie e o estado do animal, com fotografias se houver. O alerta chega à rede por email, e um arrojamento só aparece no mapa depois de confirmado.
+
 Construí-o com SvelteKit, Tailwind CSS e Supabase. O [código](https://github.com/amserra/RALVT) é público.
+
+O vídeo e a captura de ecrã do mapa são de uma cópia do site a correr no meu computador, e os arrojamentos que lá aparecem são inventados. As capturas no telemóvel são do site real. As imagens dos golfinhos na página inicial são de Francisco Neves e David Jacinto.
+
+<Screenshots
+  images={[
+    { src: map, alt: "Mapa da costa à volta de Lisboa com marcadores, um deles aberto a mostrar a espécie e a data do alerta.", caption: "O mapa de arrojamentos, com arrojamentos inventados." },
+    { src: phoneHome, alt: "Página inicial da RALVT num telemóvel, com o nome da rede sobre imagens de golfinhos a nadar.", caption: "A página inicial." },
+    { src: phoneSpecies, alt: "Página das espécies num telemóvel, com o desenho de um golfinho-comum, o nome em latim e o estado de conservação.", caption: "Uma espécie." },
+    { src: phoneReport, alt: "Formulário para reportar um animal arrojado num telemóvel, com campos para nome, telefone, praia e descrição.", caption: "O formulário." },
+  ]}
+/>
