@@ -1,8 +1,28 @@
 ---
 summary: A research portal for flood forecasting that combines river models with data from sensors and the public.
-draft: true
+video:
+  file: rivercure.mp4
+  poster: ../../../images/projects/rivercure/poster.png
+  label: Starting a made-up flood simulation, following its log, then looking at the result on the map.
 ---
+
+import Screenshots from "@/components/Screenshots.astro";
+import map from "@/images/projects/rivercure/map.png";
+import depth from "@/images/projects/rivercure/depth.png";
+import velocity from "@/images/projects/rivercure/velocity.png";
+import progress from "@/images/projects/rivercure/progress.png";
 
 RiverCure is a research project on improving the forecasts of mathematical river models, by feeding them data from official sources and from people who live by the river.
 
 I worked on its web portal, built in Django, as a research collaborator at INESC-ID and as part of a team. I added features with long-running background tasks, communication between servers and geographic data, and developed machine learning models to predict the risk of flooding in specific areas.
+
+The screenshots and the video come from a copy of the portal running on my computer, in its January 2024 version. The river is the Coura, in the north of Portugal. The flood, the sensors and their readings are made up, and a small script stands in for the program that calculates the flood, which isn't public.
+
+<Screenshots
+  images={[
+    { src: map, alt: "Map of the lower Coura river with its terrain in grey, the riverbed outlined in yellow and circles marking groups of sensors and boundary points.", caption: "The river, with its terrain, boundaries and sensors." },
+    { src: depth, alt: "Flood map around Caminha, coloured from yellow to purple by water depth, with a scale from 0 to 4 metres.", caption: "Maximum depth, in a made-up flood." },
+    { src: velocity, alt: "The same flood map, coloured from orange to purple by water speed, with a scale from 0 to 3 metres per second.", caption: "Maximum speed of the water, in the same made-up flood." },
+    { src: progress, alt: "Progress page of a simulation, with a table showing the simulated hour and the status as processing.", caption: "A simulation running in the background." },
+  ]}
+/>
