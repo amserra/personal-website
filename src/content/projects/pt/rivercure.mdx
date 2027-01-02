@@ -1,8 +1,28 @@
 ---
 summary: Um portal de investigação para previsão de cheias que junta modelos de rios a dados de sensores e do público.
-draft: true
+video:
+  file: rivercure.mp4
+  poster: ../../../images/projects/rivercure/poster.png
+  label: Lançar a simulação de uma cheia inventada, seguir o registo e ver depois o resultado no mapa.
 ---
+
+import Screenshots from "@/components/Screenshots.astro";
+import map from "@/images/projects/rivercure/map.png";
+import depth from "@/images/projects/rivercure/depth.png";
+import velocity from "@/images/projects/rivercure/velocity.png";
+import progress from "@/images/projects/rivercure/progress.png";
 
 O RiverCure é um projeto de investigação que procura melhorar as previsões dos modelos matemáticos de rios, com dados de fontes oficiais e de quem vive junto ao rio.
 
 Trabalhei no portal web, feito em Django, como colaborador de investigação no INESC-ID e integrado numa equipa. Acrescentei funcionalidades com tarefas de longa duração em background, comunicação entre servidores e dados geográficos, e desenvolvi modelos de machine learning para prever o risco de cheias em áreas específicas.
+
+As capturas de ecrã e o vídeo são de uma cópia do portal a correr no meu computador, na versão de janeiro de 2024. O rio é o Coura, no norte de Portugal. A cheia, os sensores e as suas leituras são inventados, e um pequeno script substitui o programa que calcula a cheia, que não é público.
+
+<Screenshots
+  images={[
+    { src: map, alt: "Mapa do troço final do rio Coura com o terreno em cinzento, o leito contornado a amarelo e círculos a marcar grupos de sensores e de pontos de fronteira.", caption: "O rio, com o terreno, as fronteiras e os sensores." },
+    { src: depth, alt: "Mapa de uma cheia em redor de Caminha, colorido de amarelo a roxo conforme a profundidade da água, com uma escala de 0 a 4 metros.", caption: "Profundidade máxima, numa cheia inventada." },
+    { src: velocity, alt: "O mesmo mapa da cheia, colorido de laranja a roxo conforme a velocidade da água, com uma escala de 0 a 3 metros por segundo.", caption: "Velocidade máxima da água, na mesma cheia inventada." },
+    { src: progress, alt: "Página de progresso de uma simulação, com uma tabela que mostra a hora simulada e o estado em processamento.", caption: "Uma simulação a correr em background." },
+  ]}
+/>
