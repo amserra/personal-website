@@ -1,9 +1,31 @@
 ---
 summary: The website of the Lisbon and Tagus Valley stranding network, where anyone can report a stranded animal.
 url: https://ralvt.pt
-draft: true
+video:
+  file: ralvt.mp4
+  poster: ../../../images/projects/ralvt/poster.png
+  label: Reporting a stranded dolphin, then looking at the strandings map and the species page.
 ---
+
+import Screenshots from "@/components/Screenshots.astro";
+import map from "@/images/projects/ralvt/map.png";
+import phoneHome from "@/images/projects/ralvt/phone-home.png";
+import phoneSpecies from "@/images/projects/ralvt/phone-species.png";
+import phoneReport from "@/images/projects/ralvt/phone-report.png";
 
 RALVT is the stranding network for Lisbon and the Tagus Valley. On its website, people can report a stranded animal or a sighting, see strandings on a map, and read about the species and what to do.
 
+A report asks for the beach, a point on the map, the date, the species and the animal's condition, with photos if there are any. It goes to the network by email, and a stranding only appears on the map once it is confirmed.
+
 I built it with SvelteKit, Tailwind CSS and Supabase. The [code](https://github.com/amserra/RALVT) is public.
+
+The video and the map screenshot come from a copy of the site running on my computer, and the strandings in them are made up. The phone screenshots are of the live site. The dolphin footage on the home page is by Francisco Neves and David Jacinto.
+
+<Screenshots
+  images={[
+    { src: map, alt: "Map of the coast around Lisbon with markers, one of them open and showing the species and the date of the report.", caption: "The strandings map, with made-up strandings." },
+    { src: phoneHome, alt: "RALVT home page on a phone, with the network's name over footage of dolphins swimming.", caption: "The home page." },
+    { src: phoneSpecies, alt: "Species page on a phone, with a drawing of a common dolphin, its Latin name and its conservation status.", caption: "A species." },
+    { src: phoneReport, alt: "Form to report a stranded animal on a phone, with fields for name, phone number, beach and description.", caption: "The report form." },
+  ]}
+/>
